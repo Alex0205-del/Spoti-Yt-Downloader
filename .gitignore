@@ -1,8 +1,9 @@
 # Herramientas descargadas automáticamente (~300 MB + spotdl ~200 MB)
 /bin/
 
-# Canciones descargadas por el usuario
+# Canciones descargadas por el usuario (Linux distingue mayúsculas/minúsculas)
 /canciones/
+/Canciones/
 
 # Archivos temporales
 *.tmp
