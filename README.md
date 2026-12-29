@@ -109,12 +109,28 @@ No hace falta instalar `yt-dlp`, `ffmpeg` ni `deno` a mano: el script los descar
 
 ### 2. Clonar el repositorio
 
+Se recomienda tener una carpeta padre para todos tus repositorios de GitHub, por ejemplo `~/git_tools`, y clonar cada proyecto dentro:
+
 ```bash
+mkdir -p ~/git_tools
+cd ~/git_tools
 git clone https://github.com/Alex0205-del/Spoti-Yt-Downloader.git
 cd Spoti-Yt-Downloader
 
 # Asegurar permiso de ejecución (normalmente Git ya lo conserva)
 chmod +x descargar-musica.sh
+```
+
+Así queda organizado:
+
+```text
+~/git_tools/                  # carpeta padre con todos tus clones de GitHub
+└── Spoti-Yt-Downloader/      # este repositorio
+    ├── descargar-musica.sh
+    ├── README.md
+    ├── .gitignore
+    ├── bin/
+    └── canciones/
 ```
 
 ### 3. Primera ejecución (descarga automática de herramientas)
@@ -149,7 +165,7 @@ O desde cualquier otra carpeta usando la ruta completa:
 
 ```bash
 cd ~/Musica
-~/Spoti-Yt-Downloader/descargar-musica.sh
+~/git_tools/Spoti-Yt-Downloader/descargar-musica.sh
 ```
 
 Las canciones se guardan por defecto en `./canciones` **de la carpeta desde donde ejecutas el script**. En el ejemplo anterior se guardarían en `~/Musica/canciones`.
@@ -219,18 +235,19 @@ Detalles:
 ## Archivos y carpetas
 
 ```
-Spoti-Yt-Downloader/
-├── descargar-musica.sh     # Script principal (esto sí se sube a GitHub)
-├── README.md               # Esta guía
-├── .gitignore              # Excluye bin/ y canciones/ del repositorio
-├── bin/                    # Herramientas descargadas automáticamente (NO se sube)
-│   ├── yt-dlp
-│   ├── ffmpeg
-│   ├── ffprobe
-│   ├── deno
-│   ├── spotdl-venv/        # Python + spotdl (solo si se usa Spotify)
-│   └── spotdl-patch/
-└── canciones/              # Tus descargas (NO se sube)
+~/git_tools/                  # carpeta padre con todos tus clones de GitHub
+└── Spoti-Yt-Downloader/      # este repositorio
+    ├── descargar-musica.sh   # Script principal (esto sí se sube a GitHub)
+    ├── README.md             # Esta guía
+    ├── .gitignore            # Excluye bin/ y canciones/ del repositorio
+    ├── bin/                  # Herramientas descargadas automáticamente (NO se sube)
+    │   ├── yt-dlp
+    │   ├── ffmpeg
+    │   ├── ffprobe
+    │   ├── deno
+    │   ├── spotdl-venv/      # Python + spotdl (solo si se usa Spotify)
+    │   └── spotdl-patch/
+    └── canciones/            # Tus descargas (NO se sube)
 ```
 
 `bin/` y `canciones/` están en `.gitignore` porque pesan mucho y son propios de cada computadora. En cada equipo nuevo se crean/descargan solos al ejecutar el script.
@@ -241,8 +258,10 @@ Spoti-Yt-Downloader/
    ```bash
    sudo apt update && sudo apt install -y git curl tar unzip python3 python3-venv
    ```
-2. Clona el repositorio (o copia la carpeta del proyecto sin `bin/` ni `canciones/`):
+2. Crea tu carpeta padre y clona el repositorio dentro (o copia la carpeta del proyecto sin `bin/` ni `canciones/`):
    ```bash
+   mkdir -p ~/git_tools
+   cd ~/git_tools
    git clone https://github.com/Alex0205-del/Spoti-Yt-Downloader.git
    cd Spoti-Yt-Downloader
    chmod +x descargar-musica.sh
