@@ -1,0 +1,12 @@
+# Herramientas descargadas automáticamente (~300 MB + spotdl ~200 MB)
+/bin/
+
+# Canciones descargadas por el usuario
+/canciones/
+
+# Archivos temporales
+*.tmp
+*.part
+*.spotdl
+*.log
+.DS_Store
